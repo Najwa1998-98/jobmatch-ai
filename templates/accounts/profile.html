@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4 shadow-sm border-0">
+            <h2 class="mb-4 section-title">Mon profil</h2>
+            <div class="row gy-3">
+                <div class="col-sm-6">
+                    <div class="card border-0 bg-light rounded-3 p-3 shadow-sm">
+                        <small class="text-muted">Nom d'utilisateur</small>
+                        <p class="mb-0 fw-semibold">{{ request.user.username }}</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card border-0 bg-light rounded-3 p-3 shadow-sm">
+                        <small class="text-muted">Email</small>
+                        <p class="mb-0 fw-semibold">{{ request.user.email }}</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card border-0 bg-light rounded-3 p-3 shadow-sm">
+                        <small class="text-muted">Rôle</small>
+                        <p class="mb-0 fw-semibold">{{ request.user.get_role_display }}</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card border-0 bg-light rounded-3 p-3 shadow-sm">
+                        <small class="text-muted">Date d'inscription</small>
+                        <p class="mb-0 fw-semibold">{{ request.user.date_joined|date:'d/m/Y H:i' }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <a href="{% url 'edit_profile' %}" class="btn btn-primary">Modifier mon profil</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Tableau de bord</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

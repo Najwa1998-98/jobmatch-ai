@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-lg-7">
+        <h2 class="section-title mb-1">Offres disponibles</h2>
+        <p class="text-muted mb-0">Recherchez par titre, catégorie ou localisation et postulez aux meilleures opportunités.</p>
+    </div>
+    <div class="col-lg-5 text-lg-end">
+        <span class="badge badge-soft py-2 px-3">{{ offres.count }} résultats</span>
+    </div>
+</div>
+
+<div class="filter-panel p-4 mb-4">
+    <form method="get" class="row g-3 align-items-end" role="search">
+        <div class="col-md-4">
+            <label class="form-label">Mot-clé</label>
+            <input type="search" name="q" value="{{ q }}" class="form-control input-pill" placeholder="Titre, compétence, entreprise..." aria-label="Rechercher">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Catégorie</label>
+            <select name="category" class="form-select input-pill">
+                <option value="">Toutes catégories</option>
+                {% for categorie in categories %}
+                <option value="{{ categorie.id }}"{% if category|add:'' == categorie.id|stringformat:'s' %} selected{% endif %}>{{ categorie.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Date début</label>
+            <input type="date" name="date_from" value="{{ date_from }}" class="form-control input-pill" aria-label="Date depuis">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Date fin</label>
+            <input type="date" name="date_to" value="{{ date_to }}" class="form-control input-pill" aria-label="Date jusqu'à">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Localisation</label>
+            <input type="text" name="location" value="{{ location }}" class="form-control input-pill" list="locationOptions" placeholder="Tunis, Paris..." aria-label="Localisation">
+            <datalist id="locationOptions">
+                {% for loc in locations %}
+                <option value="{{ loc }}"></option>
+                {% endfor %}
+            </datalist>
+        </div>
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary btn-lg px-4">Filtrer</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4" data-stagger>
+{% for offre in offres %}
+  <div class="col-md-6 reveal">
+    <article class="card p-4 h-100 border-0">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <div>
+            <h5 class="mb-2">{{ offre.titre }}</h5>
+            <p class="mb-2 text-muted small">{{ offre.description|truncatewords:18 }}</p>
+        </div>
+        <div class="text-end">
+            <small class="text-muted">Publié le {{ offre.date_publication|date:'d/m/Y' }}</small>
+        </div>
+      </div>
+      <div class="mb-3 d-flex flex-wrap gap-2">
+            {% if offre.category %}
+            <span class="badge bg-secondary">{{ offre.category.name }}</span>
+            {% endif %}
+            {% if offre.location %}
+            <span class="badge bg-info text-dark">{{ offre.location }}</span>
+            {% endif %}
+            {% if offre.date_limite %}
+            <span class="badge bg-warning text-dark">Date limite : {{ offre.date_limite|date:'d/m/Y' }}</span>
+            {% endif %}
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto">
+            <div>
+                {% if offre.id in offres_postulees %}
+                <button class="btn btn-secondary btn-sm" disabled>Déjà postulé</button>
+                {% else %}
+                <a href="{% url 'postuler' offre.id %}" class="btn btn-primary btn-sm">Postuler</a>
+                {% endif %}
+            </div>
+            <a href="{% url 'candidats_offre' offre.id %}" class="btn btn-outline-secondary btn-sm">Voir candidats</a>
+      </div>
+    </article>
+  </div>
+{% empty %}
+  <div class="col-12">
+    <div class="card p-4 text-center text-muted">
+      <p class="mb-0">Aucune offre disponible pour le moment.</p>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-card mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge badge-soft mb-3">Plateforme intelligente</span>
+            <h1 class="display-5 fw-bold section-title">Bienvenue sur JobMatch AI</h1>
+            <p class="lead mt-3" style="max-width: 34rem;">Trouvez le poste qui vous correspond ou publiez vos offres pour recruter les meilleurs talents plus rapidement.</p>
+            <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg px-4">Se connecter</a>
+                <a href="{% url 'liste_offres' %}" class="btn btn-outline-secondary btn-lg px-4">Voir les offres</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card feature-card border-0 p-4 h-100">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="match-ring match-ring--sm" style="--pct: 92"><span class="match-ring__inner">92<small>%</small></span></span>
+                    <div>
+                        <h3 class="h6 mb-0">Recommandations de CV</h3>
+                        <p class="text-muted mb-0 small">Offres adaptées à votre profil dès l'envoi de votre CV.</p>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <h3 class="h6 mb-1">Dashboard candidat</h3>
+                    <p class="text-muted mb-0 small">Suivez vos candidatures et leurs statuts en un coup d'œil.</p>
+                </div>
+                <div>
+                    <h3 class="h6 mb-1">Espace recruteur</h3>
+                    <p class="text-muted mb-0 small">Publiez des offres et triez les meilleurs profils rapidement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4" data-stagger>
+    <div class="col-md-4 reveal">
+        <div class="feature-card p-4 h-100">
+            <h4>Pour les candidats</h4>
+            <p class="text-muted mb-0">Chargez votre CV, explorez les recommandations et postulez rapidement aux offres qui vous intéressent.</p>
+        </div>
+    </div>
+    <div class="col-md-4 reveal">
+        <div class="feature-card p-4 h-100">
+            <h4>Pour les recruteurs</h4>
+            <p class="text-muted mb-0">Publiez des offres attractives, suivez les candidatures et découvrez les meilleurs talents.</p>
+        </div>
+    </div>
+    <div class="col-md-4 reveal">
+        <div class="feature-card p-4 h-100">
+            <h4>Recherche intelligente</h4>
+            <p class="text-muted mb-0">Filtrez les offres par mot-clé, catégorie, date et localisation en quelques clics.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

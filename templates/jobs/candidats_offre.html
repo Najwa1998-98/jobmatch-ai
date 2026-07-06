@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 mb-4 border-0">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+        <div>
+            <h2 class="section-title mb-1">Candidats pour : {{ offre.titre }}</h2>
+            <p class="text-muted mb-0">Consultez les candidatures reçues et leurs taux de correspondance.</p>
+        </div>
+        <a href="{% url 'liste_offres' %}" class="btn btn-outline-secondary btn-sm">Retour aux offres</a>
+    </div>
+</div>
+
+<div class="card p-4 border-0 reveal is-visible">
+    <div class="table-responsive">
+        <table class="table table-borderless align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Candidat</th>
+                    <th>Score de compatibilité</th>
+                    <th>Date de candidature</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for candidature in candidatures %}
+                <tr>
+                    <td>{{ candidature.candidat.utilisateur.username }}</td>
+                    <td>
+                        <span class="match-ring match-ring--sm" style="--pct: {{ candidature.score_matching }}">
+                            <span class="match-ring__inner">{{ candidature.score_matching }}<small>%</small></span>
+                        </span>
+                    </td>
+                    <td>{{ candidature.date_candidature|date:"d/m/Y H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-4">Aucune candidature pour cette offre.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

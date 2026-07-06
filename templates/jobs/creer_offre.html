@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 mb-4 border-0">
+            <h2 class="section-title mb-1">{% if is_edit %}Modifier l'offre{% else %}Publier une nouvelle offre{% endif %}</h2>
+            <p class="text-muted mb-0">{% if is_edit %}Mettez à jour les informations de votre annonce pour attirer les bons candidats.{% else %}Rédigez une annonce claire pour attirer les candidats les plus qualifiés.{% endif %}</p>
+        </div>
+        <form method="post" class="card p-4 border-0">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Titre du poste</label>
+                <input type="text" name="titre" class="form-control" value="{{ offre.titre|default_if_none:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Catégorie</label>
+                <select name="category" class="form-select" required>
+                    <option value="">Choisir une catégorie</option>
+                    {% for categorie in categories %}
+                    <option value="{{ categorie.id }}"{% if offre.category and offre.category.id == categorie.id %} selected{% endif %}>{{ categorie.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Localisation</label>
+                <input type="text" name="location" class="form-control" placeholder="Ex: Paris, Lyon" value="{{ offre.location|default_if_none:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date limite de candidature</label>
+                <input type="date" name="date_limite" class="form-control" value="{{ offre.date_limite|default_if_none:'' }}" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="6" required>{{ offre.description|default_if_none:'' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">{% if is_edit %}Enregistrer les modifications{% else %}Publier l'offre{% endif %}</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

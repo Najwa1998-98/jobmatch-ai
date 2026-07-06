@@ -1,0 +1,10 @@
+﻿.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+test_email.py
+check_output.txt

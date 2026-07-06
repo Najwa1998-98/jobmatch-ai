@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>JobMatch AI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --surface: #ffffff;
+            --surface-strong: #f8fafc;
+            --text: #24324a;
+            --muted: #5f6c7b;
+            --primary: #2563eb;
+            --shadow: 0 18px 50px rgba(15, 51, 102, 0.08);
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), transparent 32%),
+                        radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.1), transparent 26%),
+                        var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .navbar {
+            background: #1e293b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #f8fafc !important;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: transparent;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .card {
+            border: none;
+            background: var(--surface);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0.85rem;
+            border: 1px solid rgba(36, 50, 74, 0.12);
+            background: var(--surface-strong);
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.12);
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'liste_offres' %}">JobMatch AI</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'liste_offres' %}">Offres</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'creer_offre' %}">Publier une offre</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'uploader_cv' %}">Uploader CV</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'offres_recommandees' %}">Recommandations</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><span class="nav-link">Bonjour, {{ user.username }}</span></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    &copy; 2026 JobMatch AI — Projet de fin d'études
+</footer>
+
+</body>
+</html>

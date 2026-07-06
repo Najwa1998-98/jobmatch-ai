@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h2 class="section-title mb-1">Offres recommandées pour vous</h2>
+        <p class="text-muted mb-0">Les meilleures opportunités basées sur votre profil et votre CV.</p>
+    </div>
+    <a href="{% url 'uploader_cv' %}" class="btn btn-outline-secondary">Téléverser mon CV</a>
+</div>
+
+<div class="row g-4" data-stagger>
+{% for offre, score in resultats %}
+  <div class="col-md-6 reveal">
+    <article class="card p-4 h-100 border-0">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <div>
+            <h5 class="mb-1">{{ offre.titre }}</h5>
+            {% if offre.category %}
+            <small class="text-muted">{{ offre.category.name }}</small>
+            {% endif %}
+        </div>
+        <span class="match-ring match-ring--sm" style="--pct: {{ score }}">
+            <span class="match-ring__inner">{{ score }}<small>%</small></span>
+        </span>
+      </div>
+      <p class="text-muted mb-4">{{ offre.description|truncatewords:22 }}</p>
+      <a href="{% url 'postuler' offre.id %}" class="btn btn-primary">Postuler</a>
+    </article>
+  </div>
+{% empty %}
+  <div class="col-12">
+    <div class="card p-4 text-center text-muted">
+      <p class="mb-0">Aucune recommandation disponible. Téléversez votre CV pour obtenir des offres.</p>
+    </div>
+  </div>
+{% endfor %}
+</div>
+
+{% endblock %}

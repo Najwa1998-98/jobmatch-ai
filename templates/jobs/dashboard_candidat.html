@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4 section-title">Tableau de bord candidat</h2>
+    </div>
+</div>
+<div class="row g-4 mb-4" data-stagger>
+    <div class="col-md-6 reveal">
+        <div class="card p-4 h-100 border-0">
+            <small class="text-muted">Candidatures</small>
+            <p class="display-6 mb-0">{{ num_candidatures }}</p>
+        </div>
+    </div>
+    <div class="col-md-6 reveal">
+        <div class="card p-4 h-100 border-0">
+            <small class="text-muted">CV téléchargé</small>
+            <p class="display-6 mb-0">{% if candidat and candidat.cv_fichier %}Oui{% else %}Non{% endif %}</p>
+        </div>
+    </div>
+</div>
+<div class="card p-4 mb-4 border-0">
+    <div class="d-flex justify-content-between align-items-start gap-3 mb-0">
+        <div>
+            <h4 class="mb-1">Mon profil candidat</h4>
+            <p class="text-muted mb-0">Gérez votre CV et votre présence sur la plateforme.</p>
+        </div>
+        <a href="{% url 'profile' %}" class="btn btn-outline-secondary btn-sm">Voir mon profil</a>
+    </div>
+</div>
+<div class="card p-4 border-0">
+    <h4 class="mb-3">Candidatures</h4>
+    {% if candidatures %}
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Offre</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for candidature in candidatures %}
+                <tr>
+                    <td>{{ candidature.offre.titre }}</td>
+                    <td>
+                        <span class="match-ring match-ring--sm" style="--pct: {{ candidature.score_matching }}">
+                            <span class="match-ring__inner">{{ candidature.score_matching }}<small>%</small></span>
+                        </span>
+                    </td>
+                    <td>{{ candidature.date_candidature|date:'d/m/Y H:i' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="py-4 text-center text-muted">Vous n'avez encore aucune candidature.</div>
+    {% endif %}
+</div>
+{% endblock %}
